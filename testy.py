@@ -62,6 +62,91 @@ def delete_player(golfer_ids, player_names, par_score, cut_status, rounds):
     else:
         print("Golfer ID not found.")
 
+def add_player(golfer_ids, player_names, par_score, cut_status, rounds):
+    try:
+        gid = int(input("Enter new Golfer ID: "))
+    except ValueError:
+        print("Invalid input. Must be an integer.")
+        return
+
+    if gid in golfer_ids:
+        print("Golfer ID already exists.")
+        return
+
+    name = input("Enter Player Name: ")
+    try:
+        par = int(input("Enter Score Relative to Par (can be negative): "))
+    except ValueError:
+        print("Invalid input. Must be an integer.")
+        return
+
+    golfer_ids.append(gid)
+    player_names.append(name)
+    par_score.append(par)
+    rounds.append(2)        # default round = 2
+    cut_status.append(1)    # default made cut
+    print(f"Golfer {name} added successfully.")
+
+def update_cut_status(golfer_ids, player_names, cut_status):
+    try:
+        gid = int(input("Enter Golfer ID to update cut status: "))
+    except ValueError:
+        print("Invalid input. Must be an integer.")
+        return
+
+    if gid not in golfer_ids:
+        print("Golfer ID not found.")
+        return
+
+    index = golfer_ids.index(gid)
+    status = cut_status[index]
+    name = player_names[index]
+    status_str = "made the cut" if status == 1 else "missed the cut"
+    print(f"{name} has {status_str}.")
+    choice = input("Do you want to change this? (y/n): ").lower()
+    if choice == "y":
+        cut_status[index] = 0 if status == 1 else 1
+        print("Cut status updated successfully.")
+    else:
+        print("No changes made.")
+
+# ---------- Main Function ----------
+def main():
+    filename = "golf_masters.txt"  # use your txt file
+    golfer_ids, player_names, par_score, cut_status, rounds = read_file(filename)
+    choice = ""
+
+    while choice != "8":
+        print("\nMenu")
+        print("1. View Leaderboard")
+        print("2. Delete a player")
+        print("3. Add a new player")
+        print("4. Update cut status")
+        print("5. Placeholder for Exam")
+        print("6. Placeholder for Exam")
+        print("7. Placeholder for Exam")
+        print("8. Quit and save")
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            view_leaderboard(golfer_ids, player_names, par_score, cut_status, rounds)
+        elif choice == "2":
+            delete_player(golfer_ids, player_names, par_score, cut_status, rounds)
+        elif choice == "3":
+            add_player(golfer_ids, player_names, par_score, cut_status, rounds)
+        elif choice == "4":
+            update_cut_status(golfer_ids, player_names, cut_status)
+        elif choice in ["5", "6", "7"]:
+            print("Exam feature placeholder. To be implemented during exam.")
+        elif choice == "8":
+            save_file(filename, golfer_ids, player_names, par_score, cut_status, rounds)
+            print("Data saved. Goodbye.")
+        else:
+            print("Invalid choice.")
+
+if __name__ == '__main__':
+    main()
+
 
 
 
